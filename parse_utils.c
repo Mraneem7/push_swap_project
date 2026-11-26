@@ -66,8 +66,8 @@ long	ft_atol(const char *str)
 	{
 		res = (res * 10) + (str[i] - '0');
 		if ((sign == 1 && res > INT_MAX)
-				|| (sign == -1 && (-res) < INT_MIN))
-		return ((long) INT_MAX + 1);
+			|| (sign == -1 && (-res) < INT_MIN))
+			return ((long) INT_MAX + 1);
 		i++;
 	}
 	return (res * sign);

@@ -30,12 +30,14 @@ void	sa(t_stack *a)
 {
 	ft_swap(a);
 	write(1, "sa\n", 3);
+	ft_count_op(a->bench, OP_SA);
 }
 
 void	sb(t_stack *b)
 {
 	ft_swap(b);
 	write(1, "sb\n", 3);
+	ft_count_op(b->bench, OP_SB);
 }
 
 void	ss(t_stack *a, t_stack *b)
@@ -43,4 +45,5 @@ void	ss(t_stack *a, t_stack *b)
 	ft_swap(a);
 	ft_swap(b);
 	write(1, "ss\n", 3);
+	ft_count_op(a->bench, OP_SS);
 }

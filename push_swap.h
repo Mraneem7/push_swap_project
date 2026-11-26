@@ -18,6 +18,40 @@
 # include <limits.h>
 # include "libft/libft.h"
 
+typedef enum e_strategy
+{
+	STRAT_ADAPTIVE,
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX
+}	t_strategy;
+
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
+typedef struct s_bench
+{
+	int			enabled;
+	long		inversions;
+	long		max_pairs;
+	t_strategy	selected;
+	t_strategy	used;
+	int			counts[OP_COUNT];
+}	t_bench;
+
 typedef struct s_node
 {
 	int				value;
@@ -29,15 +63,8 @@ typedef struct s_stack
 {
 	t_node	*top;
 	int		size;
+	t_bench	*bench;
 }	t_stack;
-
-typedef enum e_strategy
-{
-	STRAT_ADAPTIVE,
-	STRAT_SIMPLE,
-	STRAT_MEDIUM,
-	STRAT_COMPLEX
-}	t_strategy;
 
 /* Parsing (parse_args.c & parse_utils.c) */
 int		*ft_parse_args(int argc, char **argv, int *n);
@@ -64,10 +91,17 @@ void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
 
+/* Benchmark (bench.c & bench_utils.c) */
+void	ft_count_op(t_bench *bench, t_op op);
+void	ft_print_bench(t_bench *bench);
+char	*ft_op_name(int op);
+char	*ft_strategy_name(t_strategy strategy);
+char	*ft_strategy_class(t_strategy strategy);
+
 /* Sorting Controller & Algorithms (sort_*.c) */
 int		ft_is_sorted(t_stack *a);
-double	ft_compute_disorder(t_stack *a);
-void	ft_sort_controller(t_stack *a, t_stack *b, t_strategy mode);
+double	ft_compute_disorder(t_stack *a, t_bench *bench);
+void	ft_sort_controller(t_stack *a, t_stack *b, t_bench *bench);
 void	ft_sort_three(t_stack *a);
 void	ft_sort_simple(t_stack *a, t_stack *b);
 void	ft_sort_medium(t_stack *a, t_stack *b);

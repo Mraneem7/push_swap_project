@@ -12,60 +12,98 @@
 
 #include "push_swap.h"
 
-static int	ft_parse_flag(int *argc, char ***argv, t_strategy *mode)
+static int	ft_set_flag(char *arg, t_bench *bench, int *has_mode)
 {
-	*mode = STRAT_ADAPTIVE;
-	if (*argc < 2 || (*argv)[1][0] != '-' || (*argv)[1][1] != '-')
-		return (0);
-	if (ft_strncmp((*argv)[1], "--simple", 9) == 0)
-		*mode = STRAT_SIMPLE;
-	else if (ft_strncmp((*argv)[1], "--medium", 9) == 0)
-		*mode = STRAT_MEDIUM;
-	else if (ft_strncmp((*argv)[1], "--complex", 10) == 0)
-		*mode = STRAT_COMPLEX;
-	else if (ft_strncmp((*argv)[1], "--adaptive", 11) == 0)
-		*mode = STRAT_ADAPTIVE;
+	t_strategy	mode;
+
+	if (ft_strncmp(arg, "--bench", 8) == 0)
+	{
+		bench->enabled = 1;
+		return (1);
+	}
+	if (ft_strncmp(arg, "--simple", 9) == 0)
+		mode = STRAT_SIMPLE;
+	else if (ft_strncmp(arg, "--medium", 9) == 0)
+		mode = STRAT_MEDIUM;
+	else if (ft_strncmp(arg, "--complex", 10) == 0)
+		mode = STRAT_COMPLEX;
+	else if (ft_strncmp(arg, "--adaptive", 11) == 0)
+		mode = STRAT_ADAPTIVE;
 	else
-		return (-1);
-	(*argv)++;
-	(*argc)--;
+		return (0);
+	if (*has_mode && bench->selected != mode)
+		return (0);
+	bench->selected = mode;
+	*has_mode = 1;
 	return (1);
 }
 
-static void	ft_init_and_run(int *arr, int n, t_strategy mode)
+static int	ft_parse_flags(int *argc, char **argv, t_bench *bench)
+{
+	int	i;
+	int	j;
+	int	has_mode;
+
+	has_mode = 0;
+	i = 1;
+	j = 1;
+	while (i < *argc)
+	{
+		if (argv[i][0] == '-' && argv[i][1] == '-')
+		{
+			if (!ft_set_flag(argv[i], bench, &has_mode))
+				return (0);
+		}
+		else
+		{
+			argv[j] = argv[i];
+			j++;
+		}
+		i++;
+	}
+	*argc = j;
+	return (1);
+}
+
+static int	ft_init_and_run(int *arr, int n, t_bench *bench)
 {
 	t_stack	a;
 	t_stack	b;
 
 	b.top = NULL;
 	b.size = 0;
+	b.bench = bench;
 	if (!ft_init_stack_a(&a, arr, n))
 	{
 		free(arr);
-		return ;
+		return (0);
 	}
 	free(arr);
+	a.bench = bench;
 	ft_assign_index(&a);
-	ft_sort_controller(&a, &b, mode);
+	ft_sort_controller(&a, &b, bench);
+	if (bench->enabled)
+		ft_print_bench(bench);
 	ft_free_stack(&a);
 	ft_free_stack(&b);
+	return (1);
 }
 
 int	main(int argc, char **argv)
 {
-	t_strategy	mode;
-	int			*arr;
-	int			n;
+	t_bench	bench;
+	int		*arr;
+	int		n;
 
-	if (argc < 2)
-		return (0);
-	if (ft_parse_flag(&argc, &argv, &mode) == -1)
+	ft_bzero(&bench, sizeof(t_bench));
+	if (!ft_parse_flags(&argc, argv, &bench))
 		return (write(2, "Error\n", 6), 1);
 	if (argc < 2)
 		return (0);
 	arr = ft_parse_args(argc, argv, &n);
 	if (!arr)
 		return (write(2, "Error\n", 6), 1);
-	ft_init_and_run(arr, n, mode);
+	if (!ft_init_and_run(arr, n, &bench))
+		return (write(2, "Error\n", 6), 1);
 	return (0);
 }

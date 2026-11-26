@@ -35,12 +35,14 @@ void	rra(t_stack *a)
 {
 	ft_rev_rotate(a);
 	write(1, "rra\n", 4);
+	ft_count_op(a->bench, OP_RRA);
 }
 
 void	rrb(t_stack *b)
 {
 	ft_rev_rotate(b);
 	write(1, "rrb\n", 4);
+	ft_count_op(b->bench, OP_RRB);
 }
 
 void	rrr(t_stack *a, t_stack *b)
@@ -48,4 +50,5 @@ void	rrr(t_stack *a, t_stack *b)
 	ft_rev_rotate(a);
 	ft_rev_rotate(b);
 	write(1, "rrr\n", 4);
+	ft_count_op(a->bench, OP_RRR);
 }

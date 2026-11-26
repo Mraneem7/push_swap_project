@@ -28,15 +28,12 @@ int	ft_is_sorted(t_stack *a)
 	return (1);
 }
 
-double	ft_compute_disorder(t_stack *a)
+double	ft_compute_disorder(t_stack *a, t_bench *bench)
 {
 	t_node	*i;
 	t_node	*j;
 	long	inv;
-	long	max_inv;
 
-	if (!a || a->size < 2)
-		return (0.0);
 	inv = 0;
 	i = a->top;
 	while (i)
@@ -50,38 +47,38 @@ double	ft_compute_disorder(t_stack *a)
 		}
 		i = i->next;
 	}
-	max_inv = (long) a->size * (a->size - 1) / 2;
-	return ((double) inv / (double) max_inv);
+	bench->inversions = inv;
+	bench->max_pairs = (long) a->size * (a->size - 1) / 2;
+	if (bench->max_pairs == 0)
+		return (0.0);
+	return ((double) inv / (double) bench->max_pairs);
 }
 
-static void	ft_adaptive_sort(t_stack *a, t_stack *b)
+static t_strategy	ft_adaptive_choice(t_stack *a, double disorder)
+{
+	if (a->size <= 5)
+		return (STRAT_SIMPLE);
+	if (disorder < 0.2)
+		return (STRAT_SIMPLE);
+	if (disorder < 0.5)
+		return (STRAT_MEDIUM);
+	return (STRAT_COMPLEX);
+}
+
+void	ft_sort_controller(t_stack *a, t_stack *b, t_bench *bench)
 {
 	double	disorder;
 
-	if (a->size <= 5)
-	{
-		ft_sort_simple(a, b);
-		return ;
-	}
-	disorder = ft_compute_disorder(a);
-	if (disorder < 0.2)
-		ft_sort_simple(a, b);
-	else if (disorder < 0.5)
-		ft_sort_medium(a, b);
-	else
-		ft_sort_complex(a, b);
-}
-
-void	ft_sort_controller(t_stack *a, t_stack *b, t_strategy mode)
-{
+	disorder = ft_compute_disorder(a, bench);
+	bench->used = bench->selected;
+	if (bench->selected == STRAT_ADAPTIVE)
+		bench->used = ft_adaptive_choice(a, disorder);
 	if (ft_is_sorted(a))
 		return ;
-	if (mode == STRAT_SIMPLE)
+	if (bench->used == STRAT_SIMPLE)
 		ft_sort_simple(a, b);
-	else if (mode == STRAT_MEDIUM)
+	else if (bench->used == STRAT_MEDIUM)
 		ft_sort_medium(a, b);
-	else if (mode == STRAT_COMPLEX)
-		ft_sort_complex(a, b);
 	else
-		ft_adaptive_sort(a, b);
+		ft_sort_complex(a, b);
 }

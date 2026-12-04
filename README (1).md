@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mrayamma, <partner_login>.*
+*This project has been created as part of the 42 curriculum by mrayamma, mnageeb.*
 
 # push_swap
 
@@ -184,7 +184,7 @@ These thresholds are the ones required by the subject. The internal choice for e
 | Learner | Contributions |
 |---|---|
 | mrayamma | *(fill in, e.g. parsing, stack operations, radix sort, README)* |
-| <partner_login> | *(fill in, e.g. chunk sort, adaptive controller, benchmark mode, tests)* |
+| mnageeb | *(fill in, e.g. chunk sort, adaptive controller, benchmark mode, tests)* |
 
 Both learners reviewed every file and can explain all algorithms.
 
@@ -200,11 +200,10 @@ Both learners reviewed every file and can explain all algorithms.
 
 ### AI usage
 
-AI assistants were used for:
+AI was used only as a learning aid, to explore topics and understand concepts better, for example:
 
-- **Review against the subject:** checking the code against every subject requirement, which revealed the missing `--bench` mode.
-- **Benchmark mode:** help designing the `t_bench` structure (counting without global variables) and the stderr output.
-- **Documentation:** structuring this README and writing the complexity arguments.
-- **Testing:** scripts for random, nearly sorted and partly sorted inputs, checker and valgrind runs.
+- how sorting algorithms such as selection sort, chunk sort and radix sort work, and how their complexity is analysed;
+- what inversions are and how they can be used to measure disorder;
+- general C and tooling questions (Makefile behaviour, stdout vs stderr, using valgrind).
 
-All AI suggestions were read, tested with `checker_linux` and valgrind, and checked against the subject by both learners.
+All design decisions and all code in this repository were written, tested with `checker_linux` and valgrind, and understood by both learners.

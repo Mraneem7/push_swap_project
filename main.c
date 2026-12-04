@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrayamma <mrayamma@student.42abudhabi.a    +#+  +:+       +#+        */
+/*   By: mnageeb <mnageeb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 12:30:39 by mrayamma          #+#    #+#             */
-/*   Updated: 2026/11/21 12:30:39 by mrayamma         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:51:57 by mnageeb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	ft_set_flag(char *arg, t_bench *bench, int *has_mode)
+static int	ft_set_flag(char *argv, t_bench *bench, int *has_mode)
 {
 	t_strategy	mode;
 
-	if (ft_strncmp(arg, "--bench", 8) == 0)
+	if (ft_strncmp(argv, "--bench", 8) == 0)
 	{
 		bench->enabled = 1;
 		return (1);
 	}
-	if (ft_strncmp(arg, "--simple", 9) == 0)
+	if (ft_strncmp(argv, "--simple", 9) == 0)
 		mode = STRAT_SIMPLE;
-	else if (ft_strncmp(arg, "--medium", 9) == 0)
+	else if (ft_strncmp(argv, "--medium", 9) == 0)
 		mode = STRAT_MEDIUM;
-	else if (ft_strncmp(arg, "--complex", 10) == 0)
+	else if (ft_strncmp(argv, "--complex", 10) == 0)
 		mode = STRAT_COMPLEX;
-	else if (ft_strncmp(arg, "--adaptive", 11) == 0)
+	else if (ft_strncmp(argv, "--adaptive", 11) == 0)
 		mode = STRAT_ADAPTIVE;
 	else
 		return (0);
@@ -86,7 +86,7 @@ static int	ft_init_and_run(int *arr, int n, t_bench *bench)
 		ft_print_bench(bench);
 	ft_free_stack(&a);
 	ft_free_stack(&b);
-	return (1);
+	return (1); 
 }
 
 int	main(int argc, char **argv)

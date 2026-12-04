@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrayamma <mrayamma@student.42abudhabi.a    +#+  +:+       +#+        */
+/*   By: mnageeb <mnageeb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 21:00:00 by mrayamma          #+#    #+#             */
-/*   Updated: 2026/11/26 21:00:00 by mrayamma         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:07:31 by mnageeb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 char	*ft_op_name(int op)
 {
+	
 	if (op == OP_SA)
 		return ("sa");
 	if (op == OP_SB)

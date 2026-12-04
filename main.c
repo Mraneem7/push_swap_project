@@ -86,7 +86,7 @@ static int	ft_init_and_run(int *arr, int n, t_bench *bench)
 		ft_print_bench(bench);
 	ft_free_stack(&a);
 	ft_free_stack(&b);
-	return (1); 
+	return (1);
 }
 
 int	main(int argc, char **argv)

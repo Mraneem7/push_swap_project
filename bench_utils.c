@@ -14,7 +14,6 @@
 
 char	*ft_op_name(int op)
 {
-	
 	if (op == OP_SA)
 		return ("sa");
 	if (op == OP_SB)

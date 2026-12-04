@@ -147,17 +147,18 @@ The controller measures the disorder `d` first, then picks a technique:
 
 | Condition | Technique | Class |
 |---|---|---|
-| n ≤ 5 | Simple + `ft_sort_three` | O(n²), at most ~10 ops |
-| d < 0.2 | Simple (min-extraction) | O(n²) |
+| n ≤ 10 | Simple + `ft_sort_three` | O(n²), at most 36 ops |
+| d < 0.2 and n ≤ 100 | Simple (min-extraction) | O(n²) |
+| d < 0.2 and n > 100 | Medium (√n chunks) | O(n√n) |
 | 0.2 ≤ d < 0.5 | Medium (√n chunks) | O(n√n) |
 | d ≥ 0.5 | Complex (radix) | O(n log n) |
 
 **Threshold rationale**
 
-- **d < 0.2, low disorder:** fewer than 1 pair in 5 is inverted, so most elements are already close to their final place. The next minimum is usually near the top of `a`, rotations are short, and the "rest is already sorted" check often ends the extraction early. On 500 nearly sorted values this needs ~1100 operations, far fewer than radix (6784), which does not benefit from existing order.
+- **d < 0.2, low disorder:** fewer than 1 pair in 5 is inverted, so most elements are already close to their final place. Up to 100 values, min-extraction is cheap: the next minimum is usually near the top of `a` and the "rest is already sorted" check often ends early (worst measured case ~860 operations). Above 100 values, a few far-away elements are enough to make each min-search long, and the O(n²) cost shows: on 500 values just under 20 % disorder it reached ~15 500 operations. Chunk sort stays at ~3 500 on the same inputs, so large low-disorder inputs use Medium.
 - **0.2 ≤ d < 0.5, medium disorder:** partly ordered input. Chunking groups nearby ranks and avoids the global min-searches that make selection sort expensive once elements are far from home.
 - **d ≥ 0.5, high disorder:** 0.5 is the expected disorder of a random permutation. Radix has a fixed, input-independent cost of 2n⌈log₂ n⌉, so it has no bad cases and gives the guaranteed O(n log n) bound the subject asks for in this regime.
-- **n ≤ 5:** constant-size input, handled with dedicated short sequences.
+- **n ≤ 10:** very small input. Min-extraction is always cheaper here than radix (worst case 36 vs 65 operations for 10 values), so it is used whatever the disorder.
 
 These thresholds are the ones required by the subject. The internal choice for each regime is ours, made from the measurements above.
 

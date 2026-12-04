@@ -56,9 +56,9 @@ double	ft_compute_disorder(t_stack *a, t_bench *bench)
 
 static t_strategy	ft_adaptive_choice(t_stack *a, double disorder)
 {
-	if (a->size <= 5)
+	if (a->size <= 10)
 		return (STRAT_SIMPLE);
-	if (disorder < 0.2)
+	if (disorder < 0.2 && a->size <= 100)
 		return (STRAT_SIMPLE);
 	if (disorder < 0.5)
 		return (STRAT_MEDIUM);

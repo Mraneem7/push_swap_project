@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   op_ft_rotate.c                                    :+:      :+:    :+:    */
+/*   op_rotate.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: mrayamma <mrayamma@student.42abudhabi.ae> #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/21 10:20:15 by mrayamma         #+#    #+#              */
-/*   Updated: 2026/11/21 10:20:15 by mrayamma        ###   ########.fr        */
+/*   Updated: 2026/12/06 18:33:44 by mrayamma        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,14 @@ void	ra(t_stack *a)
 {
 	ft_rotate(a);
 	write(1, "ra\n", 3);
+	ft_count_op(a->bench, OP_RA);
 }
 
 void	rb(t_stack *b)
 {
 	ft_rotate(b);
 	write(1, "rb\n", 3);
+	ft_count_op(b->bench, OP_RB);
 }
 
 void	rr(t_stack *a, t_stack *b)
@@ -45,4 +47,5 @@ void	rr(t_stack *a, t_stack *b)
 	ft_rotate(a);
 	ft_rotate(b);
 	write(1, "rr\n", 3);
+	ft_count_op(a->bench, OP_RR);
 }

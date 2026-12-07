@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_op_push.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mrayamma <mrayamma@student.42abudhabi.ae> #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/21 10:19:10 by mrayamma         #+#    #+#              */
-/*   Updated: 2026/11/21 10:19:10 by mrayamma        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   op_push.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mnageeb <mnageeb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/21 10:19:10 by mrayamma          #+#    #+#             */
+/*   Updated: 2026/12/05 18:56:06 by mnageeb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,12 @@ void	pa(t_stack *a, t_stack *b)
 {
 	ft_push(b, a);
 	write(1, "pa\n", 3);
+	ft_count_op(a->bench, OP_PA);
 }
 
 void	pb(t_stack *a, t_stack *b)
 {
 	ft_push(a, b);
 	write(1, "pb\n", 3);
+	ft_count_op(a->bench, OP_PB);
 }

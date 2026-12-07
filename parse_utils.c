@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
+/*                                                       :::      ::::::::    */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mrayamma <mrayamma@student.42abudhabi.a    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/21 11:53:03 by mrayamma          #+#    #+#             */
-/*   Updated: 2026/11/21 12:51:39 by mrayamma         ###   ########.fr       */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mrayamma <mrayamma@student.42abudhabi.ae> #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/21 11:53:03 by mrayamma         #+#    #+#              */
+/*   Updated: 2026/12/05 18:26:06 by mrayamma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,8 @@ long	ft_atol(const char *str)
 	{
 		res = (res * 10) + (str[i] - '0');
 		if ((sign == 1 && res > INT_MAX)
-				|| (sign == -1 && (-res) < INT_MIN))
-		return ((long) INT_MAX + 1);
+			|| (sign == -1 && (-res) < INT_MIN))
+			return ((long) INT_MAX + 1);
 		i++;
 	}
 	return (res * sign);

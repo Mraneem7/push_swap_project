@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   op_ft_rev_rotate.c                                :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mrayamma <mrayamma@student.42abudhabi.ae> #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/21 10:20:41 by mrayamma         #+#    #+#              */
-/*   Updated: 2026/11/21 10:20:41 by mrayamma        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   op_rev_rotate.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mnageeb <mnageeb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/21 10:20:41 by mrayamma          #+#    #+#             */
+/*   Updated: 2026/12/05 18:56:23 by mnageeb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,14 @@ void	rra(t_stack *a)
 {
 	ft_rev_rotate(a);
 	write(1, "rra\n", 4);
+	ft_count_op(a->bench, OP_RRA);
 }
 
 void	rrb(t_stack *b)
 {
 	ft_rev_rotate(b);
 	write(1, "rrb\n", 4);
+	ft_count_op(b->bench, OP_RRB);
 }
 
 void	rrr(t_stack *a, t_stack *b)
@@ -48,4 +50,5 @@ void	rrr(t_stack *a, t_stack *b)
 	ft_rev_rotate(a);
 	ft_rev_rotate(b);
 	write(1, "rrr\n", 4);
+	ft_count_op(a->bench, OP_RRR);
 }

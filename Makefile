@@ -6,18 +6,20 @@ CFLAGS		= -Wall -Wextra -Werror
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= main.c \
+SRCS		= push_swap.c \
 			  parse_args.c \
 			  parse_utils.c \
 			  stack_init.c \
+			  sort_controller.c \
 			  op_swap.c \
 			  op_push.c \
 			  op_rotate.c \
 			  op_rev_rotate.c \
-			  sort_controller.c \
 			  sort_simple.c \
 			  sort_medium.c \
-			  sort_complex.c
+			  sort_complex.c \
+			  bench.c \
+			  bench_utils.c
 
 OBJS		= $(SRCS:.c=.o)
 
